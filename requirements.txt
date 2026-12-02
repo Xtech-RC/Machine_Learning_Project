@@ -1,7 +1,10 @@
-pandas>=2.2
-numpy
-matplotlib
-seaborn
-scipy
-openpyxl
-jupyter
+# Versi disamakan dengan lingkungan saat model dilatih (file .joblib bergantung pada versi scikit-learn)
+streamlit==1.67.0
+scikit-learn==1.9.1
+pandas==3.0.5
+numpy==2.5.3
+joblib==1.6.0
+# untuk menjalankan ulang notebook
+matplotlib==3.11.2
+seaborn==0.13.2
+openpyxl==3.1.5

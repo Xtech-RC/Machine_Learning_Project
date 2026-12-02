@@ -1,7 +1,7 @@
+# Data mentah dari dosen tidak dipublikasikan (privasi responden)
 **/Survei_Gaya_Belajar_IPS_IPK_NO_PII.xlsx
-recruitment/KelpLOL_rekrutmen.docx
-report/KelpLOL_laporan_UTS.docx
 
 # File sementara Jupyter/Python
 .ipynb_checkpoints/
 __pycache__/
+.streamlit/secrets.toml

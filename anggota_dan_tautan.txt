@@ -1,0 +1,18 @@
+Kelompok KelpLOL — Proyek UAS Pembelajaran Mesin, Gasal 2026/2027
+
+Anggota Kelompok:
+1. Andika Surya Wonowijaya / 240712825
+2. Samuel Viva Gracia / 240712828
+3. Rhiquelshen Charolim / 240712846
+
+Framework:
+- Proyek A (Klasifikasi): VARK
+- Proyek B (Regresi IPK): Felder-Silverman
+
+Pembagian Tugas:
+Andika Surya Wonowijaya = [ISI: mis. menyusun Laporan_UAS bagian klasifikasi, review Notebook A]
+Samuel Viva Gracia      = [ISI: mis. menyusun Laporan_UAS bagian regresi, review Notebook B]
+Rhiquelshen Charolim    = [ISI: mis. kode Notebook A & B, aplikasi Streamlit, deployment]
+
+Link repository : [ISI: https://github.com/<akun>/<repo-uas>]
+Link aplikasi   : [ISI: https://<nama-app>.streamlit.app]

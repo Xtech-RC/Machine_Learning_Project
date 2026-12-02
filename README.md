@@ -1,10 +1,6 @@
-# Preferensi Gaya Belajar Mahasiswa UAJY — Data Preparation & EDA
+# Klasifikasi Gaya Belajar & Prediksi IPK — Proyek UAS Pembelajaran Mesin
 
-Proyek UTS mata kuliah **Pembelajaran Mesin**, Universitas Atma Jaya Yogyakarta, Semester Gasal 2026/2027.
-
-Proyek ini menyiapkan dan mengeksplorasi data survei preferensi gaya belajar mahasiswa berdasarkan empat framework: **VARK**, **Honey-Mumford**, **Felder-Silverman**, dan **Kolb**. Isinya mencakup data understanding, cleaning dan validasi, data preparation (termasuk scoring dan label sesuai aturan dosen), serta exploratory data analysis (EDA).
-
-## Anggota Kelompok
+Proyek UAS mata kuliah **Pembelajaran Mesin**, Universitas Atma Jaya Yogyakarta, Gasal 2026/2027 — **Kelompok KelpLOL**.
 
 | Nama | NPM |
 |---|---|
@@ -12,84 +8,85 @@ Proyek ini menyiapkan dan mengeksplorasi data survei preferensi gaya belajar mah
 | Samuel Viva Gracia | 240712828 |
 | Rhiquelshen Charolim | 240712846 |
 
-Pembagian tugas: lihat `KelpLOL_anggota.txt`.
+| Proyek | Framework | Fitur X | Target y | Model dibandingkan | Model tersimpan |
+|---|---|---|---|---|---|
+| A — Klasifikasi | VARK | 64 indikator 0/1 (16 skenario × V/A/R/K) | `label_vark` (Visual / Aural / Read/Write / Kinesthetic / Seri) | SVM vs Random Forest | SVM (RBF) |
+| B — Regresi | Felder–Silverman | 32 item Likert 1–5 | `ipk` (numerik 0–4) | Linear Regression vs Random Forest Regressor | Random Forest |
 
-## Struktur Folder
+**Aplikasi Streamlit:** [ISI tautan deployment] · **Repository:** [ISI tautan repository]
+
+## Struktur folder
 
 ```
-Project_uts/
-├── dataset/
-│   └── KelpLOL_survey_prepared.csv      # dataset hasil preparation (192 baris × 215 kolom)
-├── dictionary/
-│   └── KelpLOL_data_dictionary.xlsx     # data dictionary, aturan scoring, cleaning log
+├── app.py                         # aplikasi Streamlit (tab Klasifikasi & Regresi)
+├── requirements.txt
+├── README.md
+├── anggota_dan_tautan.txt
+├── Laporan_UAS.pdf
 ├── notebook/
-│   └── KelpLOL_UTS_DataPreparation_EDA.ipynb
-├── figures/                             # 8 grafik EDA (PNG), dibuat otomatis oleh notebook
-├── recruitment/
-│   ├── KelpLOL_rekrutmen.pdf            # dokumentasi rekrutmen responden
-│   └── KelpLOL_rekrutmen.docx
-├── report/                              # laporan UTS
-├── KelpLOL_anggota.txt
-└── README.md
+│   ├── Notebook_A_Klasifikasi.ipynb
+│   └── Notebook_B_Regresi_IPK.ipynb
+├── dataset/
+│   ├── KelpLOL_survey_prepared.csv   # input: dataset hasil UTS (tanpa identifier langsung)
+│   ├── KelpLOL_data_dictionary.xlsx  # input: data dictionary UTS (teks pertanyaan, kunci VARK)
+│   ├── Dataset_klasifikasi.csv       # output: X + label_vark (192 baris)
+│   └── Dataset_regresi.csv           # output: X + ipk (173 baris)
+├── models/
+│   ├── Model_klasifikasi.joblib      # pipeline + metadata (fitur, kelas, teks pertanyaan)
+│   └── Model_regresi.joblib
+└── figures/                          # grafik EDA & evaluasi (dibuat otomatis oleh notebook)
 ```
 
-## Data
+## Cara menjalankan
 
-- **Sumber:** survei resmi Microsoft Forms dari dosen. Dataset dibagikan dosen setelah survei ditutup (Kamis, 05 November 2026 pukul 12.00 WIB).
-- **Data mentah (`Survei_Gaya_Belajar_IPS_IPK_NO_PII.xlsx`) tidak disertakan di repository ini** demi menjaga privasi responden. File ini dikecualikan lewat `.gitignore`.
-- Dataset tidak memuat identifier langsung (nama, NPM, email, telepon). Kolom `ID` hanya nomor urut dan dipakai sebagai kunci teknis, bukan variabel analisis.
+```bash
+pip install -r requirements.txt jupyter
 
-## Cara Menjalankan
+# 1. Latih ulang dan buat ulang dataset, model, serta grafik
+cd notebook
+jupyter nbconvert --to notebook --execute --inplace Notebook_A_Klasifikasi.ipynb
+jupyter nbconvert --to notebook --execute --inplace Notebook_B_Regresi_IPK.ipynb
+cd ..
 
-1. Clone repository dan masuk ke foldernya.
-2. Letakkan file data mentah dari dosen di `dataset/Survei_Gaya_Belajar_IPS_IPK_NO_PII.xlsx`.
-3. Install dependency:
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. Buka notebook dari folder `notebook/`, lalu jalankan semua cell dari atas (**Restart & Run All**):
-   ```bash
-   cd notebook
-   jupyter notebook KelpLOL_UTS_DataPreparation_EDA.ipynb
-   ```
+# 2. Jalankan aplikasi
+streamlit run app.py
+```
 
-Notebook membaca data mentah, lalu menghasilkan ulang `dataset/KelpLOL_survey_prepared.csv`, `dictionary/KelpLOL_data_dictionary.xlsx`, dan seluruh grafik di `figures/`. File data mentah hanya dibaca dan tidak pernah ditimpa.
+Notebook juga bisa dibuka di Jupyter lalu dijalankan dengan *Restart & Run All*. Hasil dapat direproduksi (`random_state = 42`). Gunakan **scikit-learn 1.9.1** sesuai `requirements.txt`, karena file `.joblib` bergantung pada versi scikit-learn.
 
-Notebook diuji dengan Python 3 dan pandas 2.2.3.
+**Deploy ke Streamlit Community Cloud:** push repository ke GitHub → share.streamlit.io → *New app* → pilih repository, branch `main`, file `app.py` → pada *Advanced settings* pilih Python 3.13 → *Deploy*.
 
-## Alur Notebook
+## Ringkasan metode
 
-| Bagian | Isi |
-|---|---|
-| 1. Data Understanding | Ukuran data, tipe kolom, statistik awal, pengelompokan variabel, cek identifier, nilai unik, range, konsistensi format |
-| 2. Data Cleaning & Validasi | Missing value, respons kosong, duplikasi, validasi range dan opsi jawaban, normalisasi teks, konversi tipe, penanganan nilai ekstrem (ditandai, tidak dihapus) |
-| 3. Data Preparation | Penamaan kolom, pemisahan data sumber dan prepared, encoding VARK, skor dan label, variabel konteks, data dictionary, ekspor |
-| 4. EDA | Distribusi konteks, skor, label dan class imbalance, missingness, gaya menjawab, korelasi/asosiasi, kesesuaian antar-framework |
+- Data berasal dari survei resmi dosen dan diproses pada UTS (194 → 192 respons). Data mentah **tidak** disertakan di repository.
+- Split train:test **80:20, `random_state = 42`** (stratifikasi untuk klasifikasi), dilakukan sebelum scaling/imputasi/tuning. Preprocessing berada di dalam `Pipeline`, sehingga hanya dipelajari dari data training.
+- Hyperparameter dipilih dengan GridSearchCV 5-fold **pada data training**. Model akhir dipilih dari skor cross-validation, bukan skor test.
+- Regresi: 19 responden tanpa IPK (mahasiswa tanpa riwayat IPS) **dikeluarkan, tidak diimputasi**.
 
-Ringkasan cleaning: 194 respons sumber → **192 respons dianalisis** (2 respons kosong dihapus). Seluruh perubahan tercatat di sheet `cleaning_log` pada data dictionary.
+## Hasil
 
-## Aturan Skor dan Label
+**Klasifikasi (test, n = 39)**
 
-Skor dan label dihitung sesuai *Panduan Tugas Klasifikasi Preferensi Belajar* dari dosen:
-
-| Framework | Skor | Label |
+| Model | Accuracy | Macro-F1 |
 |---|---|---|
-| VARK | Jumlah indikator per modalitas V, A, R, K (0–16) | Modalitas dengan skor maksimum unik; seri → `Seri` |
-| Honey-Mumford | Jumlah 8 item per gaya (8–40) | Gaya dengan skor maksimum unik; seri → `Seri` |
-| Felder-Silverman | Jumlah 4 item per kutub (4–20) | Active–Reflective: `Active` / `Reflective` / `Setara` |
-| Kolb | Jumlah 6 item per mode (6–30); d1 = AC − CE, d2 = AE − RO | Tanda d1 dan d2 → `CE_RO`, `AC_RO`, `AC_AE`, `CE_AE`; nol → `Batas` |
+| Baseline mayoritas | 0,256 | 0,082 |
+| SVM | 0,641 | 0,614 |
+| Random Forest | 0,641 | 0,612 |
 
-`Seri`, `Setara`, dan `Batas` adalah kategori teknis untuk respons yang tidak dapat dipaksakan ke satu kategori, bukan gaya belajar tambahan.
+Kesalahan hampir seluruhnya terjadi pada responden yang skornya seri atau unggul 1 poin; kelas `Seri` paling sulit.
 
-## Temuan Utama EDA
+**Regresi IPK (test, n = 35)**
 
-- Responden cenderung menjawab "setuju" pada hampir semua item Likert, sehingga skor HM, FS, dan Kolb menumpuk di atas dan saling berkorelasi tinggi.
-- Banyak skor seri, sehingga kategori teknis cukup besar: HM `Seri` 33%, FS `Setara` 32%, Kolb `Batas` 36,5%.
-- Setelah gaya menjawab dikendalikan, kesesuaian antar-framework lemah. Hanya dimensi aktif/reflektif dan visual yang sedikit sejalan. VARK hampir independen dari framework lain.
-- Tidak ada hubungan kuat antara skor atau label gaya belajar dan IPK.
+| Model | MAE | RMSE | R² |
+|---|---|---|---|
+| Baseline rerata | 0,356 | 0,442 | −0,001 |
+| Linear Regression | 0,416 | 0,524 | −0,410 |
+| Random Forest | 0,365 | 0,445 | −0,017 |
 
-## Privasi dan Etika
+Jawaban Felder–Silverman praktis tidak memprediksi IPK (setara baseline). Ini konsisten dengan EDA dan temuan UTS.
 
-- Data hanya dipakai untuk keperluan mata kuliah.
-- Data mentah tidak dipublikasikan. Dataset prepared hanya dibagikan sesuai izin dosen.
-- Grafik dan tabel hanya menampilkan data agregat. Kelompok kecil digabung agar tidak mengarah ke individu tertentu.
+## Batas interpretasi
+
+- Label klasifikasi dihitung dari jawaban yang juga menjadi fitur; model **meniru aturan skoring**, bukan memvalidasi gaya belajar.
+- Prediksi IPK **bukan IPK resmi**, bukan bukti sebab-akibat, dan bukan prediksi prospektif.
+- Aplikasi tidak meminta identitas pengguna. Data pribadi tidak dipublikasikan.
