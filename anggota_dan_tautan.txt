@@ -10,9 +10,9 @@ Framework:
 - Proyek B (Regresi IPK): Felder-Silverman
 
 Pembagian Tugas:
-Andika Surya Wonowijaya = [ISI: mis. menyusun Laporan_UAS bagian klasifikasi, review Notebook A]
-Samuel Viva Gracia      = [ISI: mis. menyusun Laporan_UAS bagian regresi, review Notebook B]
-Rhiquelshen Charolim    = [ISI: mis. kode Notebook A & B, aplikasi Streamlit, deployment]
+Andika Surya Wonowijaya = menyusun Laporan_UAS bagian klasifikasi, review Notebook A
+Samuel Viva Gracia      = menyusun Laporan_UAS bagian regresi, review Notebook B
+Rhiquelshen Charolim    = Menyusun kode Notebook A & B, aplikasi Streamlit, deployment
 
-Link repository : [ISI: https://github.com/<akun>/<repo-uas>]
-Link aplikasi   : [ISI: https://<nama-app>.streamlit.app]
+Link repository : https://github.com/Xtech-RC/Machine_Learning_Project
+Link aplikasi   : https://machinelearningproject-rdyminvmwtss3634sifpdt.streamlit.app/
